@@ -31,7 +31,28 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <a className="brand" href="/">Il-Quran bil-Malti</a>
         <a className="about-link" href="/about">Dwar</a>
       </header>
-      {children}
+      <div className="site-content">{children}</div>
+      <footer className="site-footer">
+        <div className="footer-copy">
+          <strong>Il-Quran bil-Malti</strong>
+          <span>Niżżel l-app għal Android.</span>
+        </div>
+        <a
+          className="play-link"
+          href="https://play.google.com/store/apps/details?id=com.malti.quran"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Niżżel Il-Quran bil-Malti minn Google Play"
+        >
+          <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false">
+            <path fill="#34A853" d="M3 3.5 13 12 3 20.5Z" />
+            <path fill="#4285F4" d="M3 3.5 16.5 8.6 13 12Z" />
+            <path fill="#FBBC04" d="M16.5 8.6 22 12 16.5 15.4 13 12Z" />
+            <path fill="#EA4335" d="M3 20.5 13 12 16.5 15.4Z" />
+          </svg>
+          <span><small>Niżżel minn</small><b>Google Play</b></span>
+        </a>
+      </footer>
     </div>
   );
 }
