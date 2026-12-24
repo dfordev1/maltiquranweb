@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Moon, Sun } from "lucide-react";
+import { ChevronLeft, ChevronRight, Moon, Sun, BookOpen } from "lucide-react";
 import { defaultSurahId, normalizedData, surahs } from "@/lib/quran";
 
 import type { QuranLayers } from "@/lib/quran-layers";
@@ -36,7 +36,7 @@ export function Shell({ children, controls }: { children: React.ReactNode; contr
     <div className="app-shell">
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="/">Il-Quran <span>bil-Malti</span></a>
+          <a className="brand" href="/" aria-label="Paġna ewlenija" title="Paġna ewlenija"><BookOpen size={25} aria-hidden="true"/></a>
           {controls}
           <div className="header-actions">
             <button type="button" className="utility" onClick={cycleSize} aria-label="Daqs tat-test" title="Daqs tat-test">Aa</button>
@@ -48,7 +48,7 @@ export function Shell({ children, controls }: { children: React.ReactNode; contr
       <div className="site-content">{children}</div>
       <footer className="site-footer">
         <div className="footer-copy">
-          <strong>Il-Quran bil-Malti</strong>
+          <strong>Sorsi u krediti</strong>
           <span>Traduzzjoni bil-Malti: <cite>Il-Qoran Imqaddes</cite> — Martin R. Zammit u Muhammad El-Sadi.</span>
           <span>World Islamic Call Society, 2008.</span>
           <span>Niżżel l-app għal Android.</span>
@@ -114,7 +114,6 @@ function Reader({ surah, layers }: { surah: NonNullable<(typeof normalizedData)[
       <header className="surah-heading">
         <h1>Il-Quran bil-Malti</h1>
         <p className="edition-name" lang="ar" dir="rtl">القرآن الكريم</p>
-        <p className="edition-name">Il-Qoran Imqaddes</p>
         <h2>{surah.name} <span>· {verses.length} versi</span></h2>
       </header>
       <div className="column-head"><span>Għarbi · Traslitterazzjoni</span><span>Malti</span></div>
