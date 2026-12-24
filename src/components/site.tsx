@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { defaultSurahId, normalizedData, surahs } from "@/lib/quran";
 
-type PageProps = { surahId?: string };
+import type { QuranLayers } from "@/lib/quran-layers";
+type PageProps = { surahId?: string; layers: QuranLayers | null };
 
 function setSeo(title: string, description: string, canonical: string) {
   document.title = title;
@@ -91,7 +92,7 @@ function ChapterControls({
   );
 }
 
-function Reader({ surah }: { surah: NonNullable<(typeof normalizedData)[string]> }) {
+function Reader({ surah, layers }: { surah: NonNullable<(typeof normalizedData)[string]>; layers: QuranLayers | null }) {
   const verses = Object.entries(surah.verses);
   return (
     <main className="reader">
@@ -100,19 +101,28 @@ function Reader({ surah }: { surah: NonNullable<(typeof normalizedData)[string]>
         <h1>{surah.name}</h1>
         <span>{verses.length} versi</span>
       </header>
+      <p className="layer-note">Għarbi · Traslitterazzjoni · Malti</p>
+      {layers?.bismillah && <div className="bismillah"><p lang="ar" dir="rtl" className="verse-arabic">{layers.bismillah.arabic}</p><p className="verse-transliteration" lang="ar-Latn">{layers.bismillah.transliteration}</p></div>}
       <section className="verse-list">
         {verses.map(([verseNumber, verse]) => (
           <article className="verse" key={verseNumber}>
             <span className="verse-number">{verseNumber}</span>
-            <p>{verse.translation}</p>
+            <div className="verse-content">
+              {layers?.verses[verseNumber] && <>
+                <p className="verse-arabic" lang="ar" dir="rtl">{layers.verses[verseNumber].arabic}</p>
+                <p className="verse-transliteration" lang="ar-Latn">{layers.verses[verseNumber].transliteration}</p>
+              </>}
+              <p className="verse-translation" lang="mt">{verse.translation}</p>
+            </div>
           </article>
         ))}
       </section>
+      <p className="reader-credit">Test Għarbi: <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> © 2007–2021 (CC BY 3.0). Traslitterazzjoni awtomatika, mhux riveduta minn espert, minn <a href="https://quran-json.risanb.com/" target="_blank" rel="noopener noreferrer">Quran JSON</a> (CC BY-SA 4.0), bħala għajnuna għall-qari.</p>
     </main>
   );
 }
 
-export function HomeReader() {
+export function HomeReader({ layers }: { layers: QuranLayers | null }) {
   const router = useRouter();
   const fatiha = normalizedData["1"];
 
@@ -132,12 +142,12 @@ export function HomeReader() {
         next={Boolean(next)}
         onNext={() => next && router.push(`/surah/${next.number}-${next.slug}`)}
       />
-      <Reader surah={fatiha} />
+      <Reader surah={fatiha} layers={layers} />
     </Shell>
   );
 }
 
-export function SurahReader({ surahId }: PageProps) {
+export function SurahReader({ surahId, layers }: PageProps) {
   const router = useRouter();
   const pathname = usePathname();
   const number = surahId?.split("-")[0] ?? "";
@@ -163,7 +173,7 @@ export function SurahReader({ surahId }: PageProps) {
         onPrevious={() => previousSurah && router.push(`/surah/${previousSurah.number}-${previousSurah.slug}`)}
         onNext={() => nextSurah && router.push(`/surah/${nextSurah.number}-${nextSurah.slug}`)}
       />
-      <Reader surah={surah} />
+      <Reader surah={surah} layers={layers} />
     </Shell>
   );
 }

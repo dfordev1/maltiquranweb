@@ -169,3 +169,13 @@ button { border: 0; padding: 0; background: none; }
 @media (max-width: 480px) {
   .site-footer { padding: 20px 0 28px; align-items: flex-start; }
 }
+
+.layer-note { text-align:center; color:var(--muted); font-size:.83rem; margin: -10px 0 21px; }
+.verse-content { min-width:0; display:grid; gap:11px; }
+.verse .verse-arabic, .bismillah .verse-arabic { font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif; font-size:clamp(1.65rem,4.5vw,2.16rem); line-height:2.1; direction:rtl; text-align:right; color:#181818; margin:0; }
+.verse .verse-transliteration, .bismillah .verse-transliteration { font-size:.98rem; line-height:1.75; color:#5f625f; font-style:italic; margin:0; }
+.verse .verse-translation { font-size:1.06rem; line-height:1.85; }
+.bismillah { margin: 0 0 24px; padding:16px 0; text-align:center; }
+.bismillah .verse-arabic { text-align:center; }
+.reader-credit { font-size:.76rem; line-height:1.65; color:var(--muted); margin-top:22px; }
+.reader-credit a { text-decoration:underline; text-underline-offset:2px; }
