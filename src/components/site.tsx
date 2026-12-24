@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Moon, Sun } from "lucide-react";
 import { defaultSurahId, normalizedData, surahs } from "@/lib/quran";
 
 import type { QuranLayers } from "@/lib/quran-layers";
@@ -25,12 +25,25 @@ function setSeo(title: string, description: string, canonical: string) {
   setMeta("property", "og:url", canonical);
 }
 
-export function Shell({ children }: { children: React.ReactNode }) {
+export function Shell({ children, controls }: { children: React.ReactNode; controls?: React.ReactNode }) {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [size, setSize] = useState(1);
+  useEffect(() => { try { const saved = localStorage.getItem("malti-theme"); if (saved === "dark") setTheme("dark"); const savedSize = Number(localStorage.getItem("malti-size")); if ([1, 1.15, 1.3].includes(savedSize)) setSize(savedSize); } catch {} }, []);
+  useEffect(() => { document.documentElement.dataset.theme = theme; document.documentElement.style.setProperty("--reading-scale", String(size)); }, [theme, size]);
+  function toggleTheme() { const next = theme === "light" ? "dark" : "light"; setTheme(next); try { localStorage.setItem("malti-theme", next); } catch {} }
+  function cycleSize() { const next = size === 1 ? 1.15 : size === 1.15 ? 1.3 : 1; setSize(next); try { localStorage.setItem("malti-size", String(next)); } catch {} }
   return (
     <div className="app-shell">
       <header className="site-header">
-        <a className="brand" href="/">Il-Quran bil-Malti</a>
-        <a className="about-link" href="/about">Dwar</a>
+        <div className="header-inner">
+          <a className="brand" href="/">Il-Quran <span>bil-Malti</span></a>
+          {controls}
+          <div className="header-actions">
+            <button type="button" className="utility" onClick={cycleSize} aria-label="Daqs tat-test" title="Daqs tat-test">Aa</button>
+            <button type="button" className="utility" onClick={toggleTheme} aria-label={theme === "light" ? "Tema skura" : "Tema ċara"} title={theme === "light" ? "Tema skura" : "Tema ċara"} aria-pressed={theme === "dark"}>{theme === "light" ? <Moon size={20}/> : <Sun size={20}/>}</button>
+            <a className="about-link" href="/about">Dwar</a>
+          </div>
+        </div>
       </header>
       <div className="site-content">{children}</div>
       <footer className="site-footer">
@@ -99,23 +112,21 @@ function Reader({ surah, layers }: { surah: NonNullable<(typeof normalizedData)[
   return (
     <main className="reader">
       <header className="surah-heading">
-        <p>Surah</p>
-        <h1>{surah.name}</h1>
-        <span>{verses.length} versi</span>
+        <h1>Il-Quran bil-Malti</h1>
+        <p className="edition-name" lang="ar" dir="rtl">القرآن الكريم</p>
+        <p className="edition-name">Il-Qoran Imqaddes</p>
+        <h2>{surah.name} <span>· {verses.length} versi</span></h2>
       </header>
-      <p className="layer-note">Għarbi · Traslitterazzjoni · Malti</p>
+      <div className="column-head"><span>Għarbi · Traslitterazzjoni</span><span>Malti</span></div>
       {layers?.bismillah && <div className="bismillah"><p lang="ar" dir="rtl" className="verse-arabic">{layers.bismillah.arabic}</p><p className="verse-transliteration" lang="ar-Latn">{layers.bismillah.transliteration}</p></div>}
       <section className="verse-list">
         {verses.map(([verseNumber, verse]) => (
           <article className="verse" key={verseNumber}>
-            <span className="verse-number">{verseNumber}</span>
-            <div className="verse-content">
-              {layers?.verses[verseNumber] && <>
-                <p className="verse-arabic" lang="ar" dir="rtl">{layers.verses[verseNumber].arabic}</p>
-                <p className="verse-transliteration" lang="ar-Latn">{layers.verses[verseNumber].transliteration}</p>
-              </>}
-              <p className="verse-translation" lang="mt">{verse.translation}</p>
+            <div className="verse-original">
+              <span className="verse-number" aria-label={`Vers ${verseNumber}`}>{verseNumber}</span>
+              {layers?.verses[verseNumber] && <><p className="verse-arabic" lang="ar" dir="rtl">{layers.verses[verseNumber].arabic}</p><p className="verse-transliteration" lang="ar-Latn">{layers.verses[verseNumber].transliteration}</p></>}
             </div>
+            <div className="verse-maltese"><span className="translation-number" aria-hidden="true">{verseNumber}</span><p className="verse-translation" lang="mt">{verse.translation}</p></div>
           </article>
         ))}
       </section>
@@ -136,15 +147,15 @@ export function HomeReader({ layers }: { layers: QuranLayers | null }) {
   const next = surahs[1];
 
   return (
-    <Shell>
-      <ChapterControls
+    <Shell controls={<ChapterControls
         currentValue={defaultSurahId}
         onChange={(value) => router.push(`/surah/${value}`)}
         previous={false}
         next={Boolean(next)}
         onNext={() => next && router.push(`/surah/${next.number}-${next.slug}`)}
-      />
+      />}>
       <Reader surah={fatiha} layers={layers} />
+      <nav className="bottom-nav" aria-label="Surah li jmiss"><a href={`/surah/${next.number}-${next.slug}`}>Li jmiss · {next.name} <ChevronRight size={18}/></a></nav>
     </Shell>
   );
 }
@@ -166,16 +177,16 @@ export function SurahReader({ surahId, layers }: PageProps) {
   if (!surah) return null;
 
   return (
-    <Shell>
-      <ChapterControls
-        currentValue={surahId ?? defaultSurahId}
+    <Shell controls={<ChapterControls
+        currentValue={`${number}-${surahs[currentIndex]?.slug ?? ""}`}
         onChange={(value) => router.push(`/surah/${value}`)}
         previous={Boolean(previousSurah)}
         next={Boolean(nextSurah)}
         onPrevious={() => previousSurah && router.push(`/surah/${previousSurah.number}-${previousSurah.slug}`)}
         onNext={() => nextSurah && router.push(`/surah/${nextSurah.number}-${nextSurah.slug}`)}
-      />
+      />}>
       <Reader surah={surah} layers={layers} />
+      <nav className="bottom-nav" aria-label="Navigazzjoni tas-surah">{previousSurah && <a href={`/surah/${previousSurah.number}-${previousSurah.slug}`}><ChevronLeft size={18}/> Ta’ qabel · {previousSurah.name}</a>}{nextSurah && <a href={`/surah/${nextSurah.number}-${nextSurah.slug}`}>Li jmiss · {nextSurah.name} <ChevronRight size={18}/></a>}</nav>
     </Shell>
   );
 }
