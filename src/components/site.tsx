@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Moon, Sun, BookOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight, Moon, Sun } from "lucide-react";
 import { defaultSurahId, normalizedData, surahs } from "@/lib/quran";
 
 import type { QuranLayers } from "@/lib/quran-layers";
@@ -36,7 +36,7 @@ export function Shell({ children, controls }: { children: React.ReactNode; contr
     <div className="app-shell">
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="/" aria-label="Paġna ewlenija" title="Paġna ewlenija"><BookOpen size={25} aria-hidden="true"/></a>
+          <a className="brand" href="/">Il-Quran <span>bil-Malti</span></a>
           {controls}
           <div className="header-actions">
             <button type="button" className="utility" onClick={cycleSize} aria-label="Daqs tat-test" title="Daqs tat-test">Aa</button>
@@ -112,9 +112,7 @@ function Reader({ surah, layers }: { surah: NonNullable<(typeof normalizedData)[
   return (
     <main className="reader">
       <header className="surah-heading">
-        <h1>Il-Quran bil-Malti</h1>
-        <p className="edition-name" lang="ar" dir="rtl">القرآن الكريم</p>
-        <h2>{surah.name} <span>· {verses.length} versi</span></h2>
+        <h1>{surah.name} <span>· {verses.length} versi</span></h1>
       </header>
       <div className="column-head"><span>Għarbi · Traslitterazzjoni</span><span>Malti</span></div>
       {layers?.bismillah && <div className="bismillah"><p lang="ar" dir="rtl" className="verse-arabic">{layers.bismillah.arabic}</p><p className="verse-transliteration" lang="ar-Latn">{layers.bismillah.transliteration}</p></div>}
