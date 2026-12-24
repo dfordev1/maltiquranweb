@@ -137,7 +137,7 @@ export function HomeReader({ layers }: { layers: QuranLayers | null }) {
   const fatiha = normalizedData["1"];
 
   useEffect(() => {
-    setSeo("Il-Quran bil-Malti", "Aqra l-Quran bil-Malti.", "https://maltiquran.com/");
+    setSeo("Il-Quran bil-Malti | Test Għarbi, Traslitterazzjoni u Traduzzjoni", "Aqra l-114-il surah tal-Quran bl-Għarbi, bit-traslitterazzjoni u bit-traduzzjoni bil-Malti ta’ Martin R. Zammit u Muhammad El-Sadi.", "https://maltiquran.com/");
   }, []);
 
   if (!fatiha) return null;
@@ -168,7 +168,7 @@ export function SurahReader({ surahId, layers }: PageProps) {
 
   useEffect(() => {
     if (!surah) return;
-    setSeo(`Surah ${surah.name} | Il-Quran bil-Malti`, `Aqra Surah ${surah.name} bil-Malti.`, `https://maltiquran.com${pathname}`);
+    setSeo(`Surah ${surah.name} | Il-Quran bil-Malti`, `Aqra Surah ${surah.name} bl-Għarbi, bit-traslitterazzjoni u bit-traduzzjoni bil-Malti.`, `https://maltiquran.com${pathname}`);
   }, [pathname, surah]);
 
   if (!surah) return null;
