@@ -36,6 +36,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <footer className="site-footer">
         <div className="footer-copy">
           <strong>Il-Quran bil-Malti</strong>
+          <span>Traduzzjoni bil-Malti: <cite>Il-Qoran Imqaddes</cite> — Martin R. Zammit u Muhammad El-Sadi.</span>
+          <span>World Islamic Call Society, 2008.</span>
           <span>Niżżel l-app għal Android.</span>
         </div>
         <a
